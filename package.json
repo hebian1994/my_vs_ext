@@ -1,0 +1,102 @@
+{
+  "name": "my-ai-assistant",
+  "displayName": "My AI Assistant",
+  "description": "AI编程助手，类似Continue的功能",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other",
+    "Machine Learning"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "myAiAssistant.askAI",
+        "title": "Ask AI",
+        "category": "AI Assistant"
+      },
+      {
+        "command": "myAiAssistant.explainCode",
+        "title": "Explain Code",
+        "category": "AI Assistant"
+      },
+      {
+        "command": "myAiAssistant.generateCode",
+        "title": "Generate Code",
+        "category": "AI Assistant"
+      },
+      {
+        "command": "myAiAssistant.refactorCode",
+        "title": "Refactor Code",
+        "category": "AI Assistant"
+      },
+      {
+        "command": "myAiAssistant.openChat",
+        "title": "Open Chat",
+        "category": "AI Assistant"
+      }
+    ],
+    "configuration": {
+      "title": "My AI Assistant",
+      "properties": {
+        "myAiAssistant.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "AI API密钥",
+          "scope": "application"
+        },
+        "myAiAssistant.apiEndpoint": {
+          "type": "string",
+          "default": "https://api.openai.com/v1/chat/completions",
+          "description": "AI API端点",
+          "scope": "application"
+        },
+        "myAiAssistant.model": {
+          "type": "string",
+          "default": "gpt-3.5-turbo",
+          "description": "使用的AI模型",
+          "scope": "application"
+        },
+        "myAiAssistant.enableAutoComplete": {
+          "type": "boolean",
+          "default": true,
+          "description": "启用自动代码补全",
+          "scope": "application"
+        },
+        "myAiAssistant.maxTokens": {
+          "type": "number",
+          "default": 1000,
+          "description": "最大生成token数",
+          "scope": "application"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "myAiAssistant.askAI",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  }
+}
+
